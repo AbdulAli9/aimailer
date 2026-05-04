@@ -1,51 +1,60 @@
 import React from 'react';
-import { BrowserRouter as Router, Routes, Route, Link } from 'react-router-dom';
-import { Mail, Settings, Users, LayoutDashboard } from 'lucide-react';
+import { BrowserRouter as Router, Routes, Route, Link, useLocation } from 'react-router-dom';
+import { Mail, Settings as SettingsIcon, Users, Rocket, History as HistoryIcon } from 'lucide-react';
 
-// Placeholder Pages
-const Dashboard = () => <div className="p-8"><h1 className="text-2xl font-bold mb-4">Dashboard</h1><p>Welcome to AI Suite Mailer.</p></div>;
-const SettingsPage = () => <div className="p-8"><h1 className="text-2xl font-bold mb-4">Settings</h1><p>Configure your SMTP and AI API Keys here.</p></div>;
-const Audience = () => <div className="p-8"><h1 className="text-2xl font-bold mb-4">Audience</h1><p>Import CSVs and manage contacts.</p></div>;
-const Compose = () => <div className="p-8"><h1 className="text-2xl font-bold mb-4">Compose Campaign</h1><p>Write prompts and schedule emails.</p></div>;
+import Settings from './pages/Settings';
+import Audience from './pages/Audience';
+import Compose from './pages/Compose';
+import History from './pages/History';
+
+const NavLink = ({ to, icon: Icon, children }: { to: string, icon: any, children: React.ReactNode }) => {
+  const location = useLocation();
+  const isActive = location.pathname === to;
+  return (
+    <Link 
+      to={to} 
+      className={`flex items-center gap-3 px-4 py-3 rounded-xl transition-all font-medium ${
+        isActive 
+          ? 'bg-blue-600/10 text-blue-400 border border-blue-500/20' 
+          : 'text-gray-400 hover:bg-gray-800 hover:text-gray-200'
+      }`}
+    >
+      <Icon size={20} className={isActive ? 'text-blue-400' : ''} />
+      {children}
+    </Link>
+  );
+};
 
 function App() {
   return (
     <Router>
-      <div className="flex h-screen bg-gray-50 dark:bg-gray-900 text-gray-900 dark:text-gray-100 font-sans">
+      <div className="flex h-screen bg-[#0f1115] text-gray-100 font-sans selection:bg-blue-500/30">
         
         {/* Sidebar */}
-        <aside className="w-64 bg-white dark:bg-gray-800 border-r border-gray-200 dark:border-gray-700 flex flex-col">
-          <div className="p-4 border-b border-gray-200 dark:border-gray-700">
-            <h2 className="text-xl font-bold flex items-center gap-2">
-              <Mail className="text-blue-600" />
+        <aside className="w-64 bg-[#14171d] border-r border-gray-800 flex flex-col z-10 shadow-2xl">
+          <div className="p-6 border-b border-gray-800">
+            <h2 className="text-2xl font-black tracking-tight flex items-center gap-3 text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-indigo-500">
+              <Mail className="text-blue-500" />
               AI Suite
             </h2>
+            <p className="text-xs text-gray-500 mt-1 uppercase tracking-widest font-semibold">Browser Client</p>
           </div>
+          
           <nav className="flex-1 p-4 space-y-2">
-            <Link to="/" className="flex items-center gap-3 px-3 py-2 rounded-md hover:bg-gray-100 dark:hover:bg-gray-700">
-              <LayoutDashboard size={20} /> Dashboard
-            </Link>
-            <Link to="/audience" className="flex items-center gap-3 px-3 py-2 rounded-md hover:bg-gray-100 dark:hover:bg-gray-700">
-              <Users size={20} /> Audience
-            </Link>
-            <Link to="/compose" className="flex items-center gap-3 px-3 py-2 rounded-md hover:bg-gray-100 dark:hover:bg-gray-700">
-              <Mail size={20} /> Compose
-            </Link>
+            <NavLink to="/settings" icon={SettingsIcon}>Settings</NavLink>
+            <NavLink to="/audience" icon={Users}>Audience</NavLink>
+            <NavLink to="/" icon={Rocket}>Runner</NavLink>
+            <NavLink to="/history" icon={HistoryIcon}>History</NavLink>
           </nav>
-          <div className="p-4 border-t border-gray-200 dark:border-gray-700">
-            <Link to="/settings" className="flex items-center gap-3 px-3 py-2 rounded-md hover:bg-gray-100 dark:hover:bg-gray-700">
-              <Settings size={20} /> Settings
-            </Link>
-          </div>
         </aside>
 
         {/* Main Content */}
-        <main className="flex-1 overflow-auto">
+        <main className="flex-1 overflow-auto bg-gradient-to-br from-[#0f1115] to-[#14171d]">
           <Routes>
-            <Route path="/" element={<Dashboard />} />
+            <Route path="/" element={<Compose />} />
             <Route path="/audience" element={<Audience />} />
-            <Route path="/compose" element={<Compose />} />
-            <Route path="/settings" element={<SettingsPage />} />
+            <Route path="/settings" element={<Settings />} />
+            <Route path="/history" element={<History />} />
           </Routes>
         </main>
       </div>
